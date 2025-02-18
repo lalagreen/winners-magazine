@@ -17,6 +17,9 @@
     <button id="like-article-btn" class="btn btn-outline-primary" data-article-id="{{ article.id }}">
         👍 Like (<span id="article-like-count">{{ article.total_likes }}</span>)
     </button>
+    {% if user == article.author %}
+        <a href="{% url 'edit_article' article.id %}" class="btn btn-warning">Edit Article</a>
+    {% endif %}
 
     <hr>
 

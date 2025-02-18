@@ -58,6 +58,24 @@ def create_article(request):
     return render(request, 'news/create_article.html', {'form': form})
 
 @login_required
+def edit_article(request, article_id):
+    article = get_object_or_404(Article, id=article_id)
+
+    # Ensure only the author can edit their own article
+    if request.user != article.author:
+        return redirect('home')  # Redirect to home if not the owner
+
+    if request.method == 'POST':
+        form = ArticleForm(request.POST, request.FILES, instance=article)
+        if form.is_valid():
+            form.save()
+            return redirect('article_detail', article_id=article.id)
+    else:
+        form = ArticleForm(instance=article)
+
+    return render(request, 'news/edit_article.html', {'form': form, 'article': article})
+
+@login_required
 def like_article(request, article_id):
     article = get_object_or_404(Article, id=article_id)
     if request.user in article.likes.all():
