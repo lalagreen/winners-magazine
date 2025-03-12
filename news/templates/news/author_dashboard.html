@@ -1,0 +1,53 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <!-- Profile Section -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                {% if profile.profile_image %}
+                    <img src="{{ profile.profile_image.url }}" alt="Profile Image" class="img-fluid rounded-circle">
+                {% else %}
+                    <img src="/static/images/default-profile.png" alt="Default Profile Image" class="img-fluid rounded-circle">
+                {% endif %}
+                <div class="card-body text-center">
+                    <h4>{{ request.user.username }}</h4>
+                    <p>{{ profile.bio }}</p>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Articles Section -->
+        <div class="col-md-8">
+            <h3>Your Articles</h3>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Published</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for article in articles %}
+                    <tr>
+                        <td>{{ article.title }}</td>
+                        <td>{{ article.published_date }}</td>
+                        <td>
+                            <a href="{% url 'edit_article' article.id %}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{% url 'delete_article' article.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">No articles yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

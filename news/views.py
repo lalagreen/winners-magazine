@@ -2,8 +2,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
-from .models import Article, Category, Comment
-from .forms import ArticleForm
+from .models import Article, Category, Comment, Profile
+from .forms import ArticleForm, ProfileForm
 
 def home(request):
     articles_list = Article.objects.all().order_by('-published_date')
@@ -96,4 +96,41 @@ def like_comment(request, comment_id):
         comment.likes.add(request.user)
         liked = True
     return JsonResponse({'liked': liked, 'total_likes': comment.total_likes()})
+
+@login_required
+def author_dashboard(request):
+    profile, created = Profile.objects.get_or_create(user=request.user)
+    articles = Article.objects.filter(author=request.user)
+
+    return render(request, 'news/author_dashboard.html', {
+        'profile': profile,
+        'articles': articles
+    })
+
+@login_required
+def edit_profile(request):
+    profile = Profile.objects.get(user=request.user)
+
+    if request.method == 'POST':
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect('author_dashboard')
+
+    else:
+        form = ProfileForm(instance=profile)
+
+    return render(request, 'news/edit_profile.html', {'form': form})
+
+@login_required
+def delete_article(request, article_id):
+    article = get_object_or_404(Article, id=article_id)
+    
+    # Ensure only the author can delete the article
+    if request.user == article.author:
+        article.delete()
+        return redirect('author_dashboard')  # Redirect back to the dashboard
+
+    return redirect('home')  # Redirect if the user is not allowed
+
 
