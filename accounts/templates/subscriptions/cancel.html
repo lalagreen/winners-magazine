@@ -1,0 +1,9 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>Subscription Canceled</h2>
+    <p>You have canceled your subscription. You can resubscribe anytime.</p>
+    <a href="{% url 'accounts:subscription_plans' %}" class="btn btn-primary">View Plans</a>
+</div>
+{% endblock %}

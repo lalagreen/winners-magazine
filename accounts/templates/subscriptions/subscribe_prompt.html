@@ -1,0 +1,12 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm p-4">
+        <h2>Subscribe to Continue</h2>
+        <p>Enjoy premium content by subscribing to one of our plans.</p>
+        <a href="{% url 'accounts:subscription_plans' %}" class="btn btn-primary">View Plans</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary">Go Back</a>
+    </div>
+</div>
+{% endblock %}

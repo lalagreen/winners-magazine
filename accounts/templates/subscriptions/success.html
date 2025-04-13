@@ -1,0 +1,9 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>Subscription Successful!</h2>
+    <p>Thank you for subscribing to our premium content.</p>
+    <a href="{% url 'accounts:subscription_plans' %}" class="btn btn-primary">Manage Subscription</a>
+</div>
+{% endblock %}

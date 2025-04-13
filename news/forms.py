@@ -9,7 +9,7 @@ class ArticleForm(forms.ModelForm):
 
     class Meta:
         model = Article
-        fields = ['title', 'category', 'content', 'image']
+        fields = ['title', 'category', 'content', 'image', 'subscription_plan']
 
 class CustomUserCreationForm(UserCreationForm):
     username = forms.CharField(

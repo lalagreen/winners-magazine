@@ -1,0 +1,11 @@
+{% extends "news/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Manage Your Subscription</h2>
+    <p>You are currently subscribed to: <strong>{{ request.user.usersubscription.plan.name }}</strong></p>
+    <p>Subscription Ends on: <strong>{{ request.user.usersubscription.end_date }}</strong></p>
+
+    <a href="{% url 'accounts:cancel_subscription' %}" class="btn btn-danger">Cancel Subscription</a>
+</div>
+{% endblock %}

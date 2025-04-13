@@ -47,11 +47,16 @@
                     <li class="nav-item">
                         <a class="btn btn-primary" href="{% url 'create_article' %}">Create Article</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" href="{% url 'accounts:subscription_plans' %}" class="btn btn-primary">View Subscription Plans</a>
+                    </li>
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     {% if user.is_authenticated %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'accounts:logout' %}">Logout</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'author_dashboard' %}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'author_dashboard' %}">Author Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:user_dashboard' %}">User Dashboard</a></li>
+
                     {% else %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'accounts:register' %}">Signup</a></li>

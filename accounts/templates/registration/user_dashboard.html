@@ -1,0 +1,38 @@
+{% extends "news/base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center">User Dashboard</h2>
+
+    <div class="row mt-4">
+        <!-- Profile Section -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="{{ request.user.profile.profile_image.url }}" class="card-img-top rounded-circle mx-auto d-block" alt="Profile Picture" width="150">
+                <div class="card-body text-center">
+                    <h4>{{ request.user.username }}</h4>
+                    <p>{{ request.user.profile.bio }}</p>
+                    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Section -->
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h3>Your Subscription</h3>
+                
+                {% if subscription %}
+                    <p><strong>Plan:</strong> {{ subscription.plan.name }}</p>
+                    <p><strong>Expires On:</strong> {{ subscription.end_date }}</p>
+                    <a href="{% url 'accounts:cancel_subscription' %}" class="btn btn-danger">Cancel Subscription</a>
+                {% else %}
+                    <p>You are not subscribed to any plan.</p>
+                    <a href="{% url 'accounts:subscription_plans' %}" class="btn btn-success">Subscribe Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

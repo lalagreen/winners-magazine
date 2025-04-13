@@ -149,6 +149,9 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'accounts:login'
+STRIPE_SECRET_KEY = 'your_secret_key'
+STRIPE_PUBLIC_KEY = 'your_public_key'
+
 
 
 

@@ -6,6 +6,7 @@ from django.utils.text import slugify
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from ckeditor.fields import RichTextField  # Import CKEditor
+from accounts.models import SubscriptionPlan
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
@@ -27,6 +28,9 @@ class Article(models.Model):
     content = RichTextField()  # Use CKEditor instead of TextField
     image = models.ImageField(upload_to='articles/', blank=True, null=True)
     published_date = models.DateTimeField(auto_now_add=True)
+    subscription_plan = models.ForeignKey(
+        SubscriptionPlan, null=True, blank=True, on_delete=models.SET_NULL
+    )  # Allows authors to assign a plan
     likes = models.ManyToManyField(User, related_name="article_likes", blank=True)
 
     def total_likes(self):

@@ -11,7 +11,7 @@
     {% endif %}
 
     <!-- Article Content -->
-    <p class="lead">{{ article.content }}</p>
+    <p class="lead">{{ article.content|safe }}</p>
     <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
     <!-- Like button for article -->
     <button id="like-article-btn" class="btn btn-outline-primary" data-article-id="{{ article.id }}">

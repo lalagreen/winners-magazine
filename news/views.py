@@ -41,6 +41,13 @@ def article_detail(request, article_id):
     article = get_object_or_404(Article, id=article_id)
     categories = Category.objects.all()
     comments = article.comments.all()
+
+     # Free articles are always accessible
+    if article.subscription_plan and article.subscription_plan.name != "Free Plan":
+        user_subscription = UserSubscription.objects.filter(user=request.user).first()
+        if not user_subscription or user_subscription.plan.id != article.subscription_plan.id:
+            return render(request, "subscriptions/subscribe_prompt.html", {"article": article})
+
     return render(request, 'news/article_detail.html', {'article': article, 'comments': comments, 'categories': categories})
 
 @login_required
