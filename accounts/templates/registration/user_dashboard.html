@@ -8,7 +8,11 @@
         <!-- Profile Section -->
         <div class="col-md-4">
             <div class="card shadow-sm">
-                <img src="{{ request.user.profile.profile_image.url }}" class="card-img-top rounded-circle mx-auto d-block" alt="Profile Picture" width="150">
+                {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="Profile Image">
+                {% else %}
+                    <img src="/static/default-avatar.jpg" alt="Default Image">
+                {% endif %}
                 <div class="card-body text-center">
                     <h4>{{ request.user.username }}</h4>
                     <p>{{ request.user.profile.bio }}</p>

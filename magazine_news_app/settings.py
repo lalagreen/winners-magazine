@@ -149,8 +149,13 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'accounts:login'
-STRIPE_SECRET_KEY = 'your_secret_key'
-STRIPE_PUBLIC_KEY = 'your_public_key'
+PAYSTACK_PUBLIC_KEY = 'pk_test_ef25dc94fb1caa9c445d43fb947ad16a9b1c7d21'
+PAYSTACK_SECRET_KEY = 'sk_test_c9e5ba398372531def25b0de6b6717966b367a72'
+MAILCHIMP_API_KEY = "175bd20a2e40d7d1f9b0eb2aee1761e0-us14"
+MAILCHIMP_SERVER_PREFIX = "us14"  # e.g., us19, us20 from your API key suffix
+MAILCHIMP_LIST_ID = "bb59023f5f"
+
+
 
 
 
