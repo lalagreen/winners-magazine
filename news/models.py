@@ -5,7 +5,7 @@ from django.dispatch import receiver
 from django.utils.text import slugify
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
-from ckeditor.fields import RichTextField  # Import CKEditor
+from django_ckeditor_5.fields import CKEditor5Field  # Import CKEditor
 from accounts.models import SubscriptionPlan
 
 class Category(models.Model):
@@ -25,7 +25,7 @@ class Article(models.Model):
     slug = models.SlugField(max_length=200, unique=True, blank=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='articles')
     author = models.ForeignKey(User, on_delete=models.CASCADE)
-    content = RichTextField()  # Use CKEditor instead of TextField
+    content = CKEditor5Field('Text', config_name='default')  # Use CKEditor instead of TextField
     image = models.ImageField(upload_to='articles/', blank=True, null=True)
     published_date = models.DateTimeField(auto_now_add=True)
     subscription_plan = models.ForeignKey(

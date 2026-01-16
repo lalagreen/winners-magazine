@@ -2,10 +2,10 @@ from django import forms
 from .models import Article, Profile
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from ckeditor.widgets import CKEditorWidget
+from django_ckeditor_5.widgets import CKEditor5Widget
 
 class ArticleForm(forms.ModelForm):
-    content = forms.CharField(widget=CKEditorWidget())  # Enable CKEditor in the frontend
+    content = forms.CharField(widget=CKEditor5Widget())  # Enable CKEditor in the frontend
 
     class Meta:
         model = Article

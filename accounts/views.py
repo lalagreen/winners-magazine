@@ -10,6 +10,7 @@ from django.conf import settings
 import requests
 from django.urls import reverse
 from django.http import JsonResponse
+from .forms import NewsletterSignupForm
 from .mailchimp_utils import add_mailchimp_subscriber
 
 
@@ -115,3 +116,17 @@ def user_dashboard(request):
     """User dashboard to manage profile and subscriptions"""
     subscription = UserSubscription.objects.filter(user=request.user).first()
     return render(request, "registration/user_dashboard.html", {"subscription": subscription})
+
+def newsletter_signup(request):
+    if request.method == 'POST':
+        form = NewsletterSignupForm(request.POST)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            # Subscribe user to Mailchimp
+            add_mailchimp_subscriber(email)
+            # Optionally show a success message
+            return redirect('home')  # Redirect to homepage or thank-you page
+    else:
+        form = NewsletterSignupForm()
+    
+    return render(request, 'registration/newsletter_signup.html', {'form': form})

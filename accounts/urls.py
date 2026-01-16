@@ -1,7 +1,8 @@
 """Defines URL patterns for accounts."""
 
 from django.urls import path, include
-from .views import CustomLoginView, register, subscription_plans, subscribe, subscription_success, cancel_subscription, user_dashboard 
+from .views import CustomLoginView, register, subscription_plans, subscribe, subscription_success, cancel_subscription, user_dashboard, newsletter_signup
+ 
 from news.views import home  # Import your home view
 
 
@@ -18,4 +19,5 @@ urlpatterns = [
     path('success/', subscription_success, name='subscription_success'),
     path('cancel/', cancel_subscription, name='cancel_subscription'),
     path("dashboard/", user_dashboard, name="user_dashboard"),
+    path('newsletter-signup/', newsletter_signup, name='newsletter_signup'),
 ]

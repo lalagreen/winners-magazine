@@ -1,0 +1,19 @@
+# Ignore Python compiled files
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+env/
+news_env/
+
+# Ignore Django specific files
+*.log
+*.pot
+*.pyc
+*.mo
+
+# Ignore local settings
+.env
+
+# Ignore database files (optional)
+db.sqlite3

@@ -4,11 +4,13 @@ from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
 from .models import Article, Category, Comment, Profile
 from .forms import ArticleForm, ProfileForm
+from accounts.forms import NewsletterSignupForm  # ✅ import the form from accounts app
 
 def home(request):
     articles_list = Article.objects.all().order_by('-published_date')
     paginator = Paginator(articles_list, 4)  # Load 4 articles per page
     page_number = int(request.GET.get("page", 1))
+    form = NewsletterSignupForm()
     articles = paginator.get_page(page_number)
 
     # Check if the page number is greater than total pages
@@ -30,7 +32,7 @@ def home(request):
         return JsonResponse({'articles': articles_data, 'has_next': articles.has_next()})
 
     categories = Category.objects.all()
-    return render(request, 'news/home.html', {'articles': articles, 'categories': categories})
+    return render(request, 'news/home.html', {'articles': articles, 'categories': categories, 'newsletter_form': form})
 
 def category_articles(request, slug):
     category = get_object_or_404(Category, slug=slug)

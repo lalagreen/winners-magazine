@@ -12,6 +12,10 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Load environment variables from .env file
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -39,7 +43,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'ckeditor',  # WYSIWYG editor
+    'django_ckeditor_5',  # WYSIWYG editor
     # My apps
     'news',
     'accounts',
@@ -106,6 +110,18 @@ DATABASES = {
     }
 }
 
+CKEDITOR_5_CONFIGS = {
+    "default": {
+        "toolbar": [
+            "heading", "|",
+            "bold", "italic", "link",
+            "bulletedList", "numberedList", "|",
+            "blockQuote", "imageUpload", "|",
+            "undo", "redo"
+        ],
+    }
+}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -149,11 +165,11 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'accounts:login'
-PAYSTACK_PUBLIC_KEY = 'pk_test_ef25dc94fb1caa9c445d43fb947ad16a9b1c7d21'
-PAYSTACK_SECRET_KEY = 'sk_test_c9e5ba398372531def25b0de6b6717966b367a72'
-MAILCHIMP_API_KEY = "175bd20a2e40d7d1f9b0eb2aee1761e0-us14"
-MAILCHIMP_SERVER_PREFIX = "us14"  # e.g., us19, us20 from your API key suffix
-MAILCHIMP_LIST_ID = "bb59023f5f"
+PAYSTACK_PUBLIC_KEY  = os.getenv('PAYSTACK_PUBLIC_KEY')
+PAYSTACK_SECRET_KEY  = os.getenv('PAYSTACK_SECRET_KEY')
+MAILCHIMP_API_KEY = os.getenv("MAILCHIMP_API_KEY")
+MAILCHIMP_LIST_ID = os.getenv("MAILCHIMP_LIST_ID")
+MAILCHIMP_SERVER_PREFIX = os.getenv("MAILCHIMP_SERVER_PREFIX")
 
 
 
